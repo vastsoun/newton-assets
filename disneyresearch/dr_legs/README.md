@@ -9,6 +9,13 @@ and actuated joints with multiple closed kinematic loops, originally presented b
 
 ## Changelog
 
+### [12/16/2026]
+- Author joint armature and Coulomb friction from the actuator data of the Dynamixel XM430-W350 servos (armature 0.01048 kg·m², friction 0.04767 N·m) on the actuated joints, with `newton:armature` and `newton:friction` for Newton and with `physxJoint:armature` and per-axis `physxJointAxis:X:staticFrictionEffort` / `dynamicFrictionEffort` for PhysX. This replaces the dimensionless `physxJoint:jointFriction` coefficient, which held the friction torque.
+- Author zero armature on the passive joints and zero viscous joint damping (`newton:damping`) on all joints.
+- Flag the passive joints as passive for Kamino's forward kinematics (`newton:fk_actuation_flag = 0`).
+- Remove the obsolete `newton:kamino:padmm:complementarityTolerance` scene attribute.
+- Replace the walking animation with the original walk retargeted onto the current model within the actuator position limits, with a center-of-mass target that keeps the zero-moment point inside the support polygon.
+
 ### [10/10/2026]
 - Add per-body `UsdPreviewSurface` visual materials (bone, dark, sage grey) to all model variants with geometry, so Newton viewers render the Kamino RL example color scheme directly from the USD.
 
@@ -41,7 +48,7 @@ The following assets are provided for this model:
 | `usd/dr_legs_with_boxes.usda` | USD (text) | A simplified version of **DR Legs** with no mesh geometry and box primitive geometry for the pelvis and feet. |
 | `usd/dr_legs_with_meshes_and_boxes.usda` | USD (text) | A hybrid version of **DR Legs** with full mesh geometry as well as box primitive geometry for the pelvis and feet. |
 | `usd/meshes/` | USD (text) | Per-body mesh geometry referenced by `usd/dr_legs.usda` and `usd/dr_legs_with_meshes_and_boxes.usda`, one folder per rigid body. |
-| `animation/dr_legs_animation_100fps.npy` | `numpy` (binary) | Array containing a walking animation parameterized in joint-space and time-discretized at `dt=0.01s`, i.e. `100Hz` |
+| `animation/dr_legs_animation_100fps.npy` | `numpy` (binary) | Array containing a walking animation parameterized in joint-space and time-discretized at `dt=0.01s`, i.e. `100Hz`. It starts from the rest pose and is retargeted onto the current model within the actuator position limits, following [**[2]**](#relevant-literature). The center-of-mass target keeps the zero-moment point (cart-table model) at least about 1 cm inside the support polygon. |
 | `rl_policies/drlegs_walk.pt` | PyTorch (binary) | Trained RL walk policy checkpoint. |
 | `rl_policies/drlegs_walk.onnx` | ONNX (binary) | Trained RL walk policy used by `drlegs_walk.yaml`. |
 | `rl_policies/drlegs_walk.yaml` | YAML (text) | Configuration for the RL walk policy. |

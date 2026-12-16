@@ -26,7 +26,6 @@ def PhysicsScene "PhysicsScene" (
     uniform float newton:kamino:constraints:alpha = 0.1
     uniform float newton:kamino:constraints:beta = 0.011
     uniform float newton:kamino:constraints:gamma = 0.05
-    uniform float newton:kamino:padmm:complementarityTolerance = 0.0001
     uniform float newton:kamino:padmm:dualTolerance = 0.0001
     uniform float newton:kamino:padmm:primalTolerance = 0.0001
 }
@@ -90,7 +89,7 @@ def Xform "dr_legs"
         token visibility = "inherited"
 
         def PhysicsRevoluteJoint "j1_l_i" (
-            prepend apiSchemas = ["PhysicsDriveAPI:angular"]
+            prepend apiSchemas = ["PhysicsDriveAPI:angular", "PhysxJointAxisAPI:X"]
         )
         {
             custom float drive:angular:physics:damping = 0.0034906585
@@ -100,6 +99,9 @@ def Xform "dr_legs"
             custom float drive:angular:physics:targetPosition = 0
             custom float drive:angular:physics:targetVelocity = 0
             custom token drive:angular:physics:type = "force"
+            custom float newton:armature = 0.01048
+            custom float newton:damping = 0
+            custom float newton:friction = 0.04767
             uniform token physics:axis = "X"
             rel physics:body0 = </dr_legs/pelvis>
             rel physics:body1 = </dr_legs/hip_servos_l_i>
@@ -115,13 +117,14 @@ def Xform "dr_legs"
             float physics:lowerLimit = -20.000008
             float physics:upperLimit = 20.000008
             custom float physxJoint:armature = 0.01048
-            custom float physxJoint:jointFriction = 0.04767
+            custom float physxJointAxis:X:dynamicFrictionEffort = 0.04767
+            custom float physxJointAxis:X:staticFrictionEffort = 0.04767
             uniform token purpose = "default"
             token visibility = "inherited"
         }
 
         def PhysicsRevoluteJoint "j2_l_i" (
-            prepend apiSchemas = ["PhysicsDriveAPI:angular"]
+            prepend apiSchemas = ["PhysicsDriveAPI:angular", "PhysxJointAxisAPI:X"]
         )
         {
             custom float drive:angular:physics:damping = 0.0034906585
@@ -131,6 +134,9 @@ def Xform "dr_legs"
             custom float drive:angular:physics:targetPosition = 0
             custom float drive:angular:physics:targetVelocity = 0
             custom token drive:angular:physics:type = "force"
+            custom float newton:armature = 0.01048
+            custom float newton:damping = 0
+            custom float newton:friction = 0.04767
             uniform token physics:axis = "X"
             rel physics:body0 = </dr_legs/hip_servos_l_i>
             rel physics:body1 = </dr_legs/upperleg_link_l_i>
@@ -146,13 +152,17 @@ def Xform "dr_legs"
             float physics:lowerLimit = -4.9999733
             float physics:upperLimit = 40.000015
             custom float physxJoint:armature = 0.01048
-            custom float physxJoint:jointFriction = 0.04767
+            custom float physxJointAxis:X:dynamicFrictionEffort = 0.04767
+            custom float physxJointAxis:X:staticFrictionEffort = 0.04767
             uniform token purpose = "default"
             token visibility = "inherited"
         }
 
         def PhysicsRevoluteJoint "j3_l_i"
         {
+            custom float newton:armature = 0
+            custom float newton:damping = 0
+            custom int newton:fk_actuation_flag = 0
             uniform token physics:axis = "X"
             rel physics:body0 = </dr_legs/upperleg_link_l_i>
             rel physics:body1 = </dr_legs/lowerleg_link_l_i>
@@ -173,6 +183,9 @@ def Xform "dr_legs"
 
         def PhysicsRevoluteJoint "j4_l_i"
         {
+            custom float newton:armature = 0
+            custom float newton:damping = 0
+            custom int newton:fk_actuation_flag = 0
             uniform token physics:axis = "X"
             rel physics:body0 = </dr_legs/lowerleg_link_l_i>
             rel physics:body1 = </dr_legs/ankle_bracket_a_l_i>
@@ -193,6 +206,9 @@ def Xform "dr_legs"
 
         def PhysicsRevoluteJoint "j5_l_i"
         {
+            custom float newton:armature = 0
+            custom float newton:damping = 0
+            custom int newton:fk_actuation_flag = 0
             uniform token physics:axis = "X"
             rel physics:body0 = </dr_legs/ankle_bracket_a_l_i>
             rel physics:body1 = </dr_legs/ankle_bracket_b_l_i>
@@ -212,7 +228,7 @@ def Xform "dr_legs"
         }
 
         def PhysicsRevoluteJoint "j6_l_i" (
-            prepend apiSchemas = ["PhysicsDriveAPI:angular"]
+            prepend apiSchemas = ["PhysicsDriveAPI:angular", "PhysxJointAxisAPI:X"]
         )
         {
             custom float drive:angular:physics:damping = 0.0034906585
@@ -222,6 +238,9 @@ def Xform "dr_legs"
             custom float drive:angular:physics:targetPosition = 0
             custom float drive:angular:physics:targetVelocity = 0
             custom token drive:angular:physics:type = "force"
+            custom float newton:armature = 0.01048
+            custom float newton:damping = 0
+            custom float newton:friction = 0.04767
             uniform token physics:axis = "X"
             rel physics:body0 = </dr_legs/foot_l>
             rel physics:body1 = </dr_legs/ankle_bracket_b_l_i>
@@ -237,13 +256,14 @@ def Xform "dr_legs"
             float physics:lowerLimit = -50.000023
             float physics:upperLimit = 60.000027
             custom float physxJoint:armature = 0.01048
-            custom float physxJoint:jointFriction = 0.04767
+            custom float physxJointAxis:X:dynamicFrictionEffort = 0.04767
+            custom float physxJointAxis:X:staticFrictionEffort = 0.04767
             uniform token purpose = "default"
             token visibility = "inherited"
         }
 
         def PhysicsRevoluteJoint "j7_l_i" (
-            prepend apiSchemas = ["PhysicsDriveAPI:angular"]
+            prepend apiSchemas = ["PhysicsDriveAPI:angular", "PhysxJointAxisAPI:X"]
         )
         {
             custom float drive:angular:physics:damping = 0.0034906585
@@ -253,6 +273,9 @@ def Xform "dr_legs"
             custom float drive:angular:physics:targetPosition = 0
             custom float drive:angular:physics:targetVelocity = 0
             custom token drive:angular:physics:type = "force"
+            custom float newton:armature = 0.01048
+            custom float newton:damping = 0
+            custom float newton:friction = 0.04767
             uniform token physics:axis = "X"
             rel physics:body0 = </dr_legs/hip_servos_l_i>
             rel physics:body1 = </dr_legs/servohorn_l_i>
@@ -268,13 +291,17 @@ def Xform "dr_legs"
             float physics:lowerLimit = -69.99997
             float physics:upperLimit = 24.999983
             custom float physxJoint:armature = 0.01048
-            custom float physxJoint:jointFriction = 0.04767
+            custom float physxJointAxis:X:dynamicFrictionEffort = 0.04767
+            custom float physxJointAxis:X:staticFrictionEffort = 0.04767
             uniform token purpose = "default"
             token visibility = "inherited"
         }
 
         def PhysicsRevoluteJoint "j8_l_i"
         {
+            custom float newton:armature = 0
+            custom float newton:damping = 0
+            custom int newton:fk_actuation_flag = 0
             uniform token physics:axis = "X"
             rel physics:body0 = </dr_legs/servohorn_l_i>
             rel physics:body1 = </dr_legs/upperleg_rod_l_i>
@@ -295,6 +322,9 @@ def Xform "dr_legs"
 
         def PhysicsRevoluteJoint "j9_l_i"
         {
+            custom float newton:armature = 0
+            custom float newton:damping = 0
+            custom int newton:fk_actuation_flag = 0
             uniform token physics:axis = "X"
             rel physics:body0 = </dr_legs/upperleg_rod_l_i>
             rel physics:body1 = </dr_legs/lowerleg_link_l_i>
@@ -315,6 +345,9 @@ def Xform "dr_legs"
 
         def PhysicsRevoluteJoint "j1_l_o"
         {
+            custom float newton:armature = 0
+            custom float newton:damping = 0
+            custom int newton:fk_actuation_flag = 0
             uniform token physics:axis = "X"
             rel physics:body0 = </dr_legs/pelvis>
             rel physics:body1 = </dr_legs/hip_servos_l_o>
@@ -334,7 +367,7 @@ def Xform "dr_legs"
         }
 
         def PhysicsRevoluteJoint "j2_l_o" (
-            prepend apiSchemas = ["PhysicsDriveAPI:angular"]
+            prepend apiSchemas = ["PhysicsDriveAPI:angular", "PhysxJointAxisAPI:X"]
         )
         {
             custom float drive:angular:physics:damping = 0.0034906585
@@ -344,6 +377,9 @@ def Xform "dr_legs"
             custom float drive:angular:physics:targetPosition = 0
             custom float drive:angular:physics:targetVelocity = 0
             custom token drive:angular:physics:type = "force"
+            custom float newton:armature = 0.01048
+            custom float newton:damping = 0
+            custom float newton:friction = 0.04767
             uniform token physics:axis = "X"
             rel physics:body0 = </dr_legs/hip_servos_l_o>
             rel physics:body1 = </dr_legs/upperleg_link_l_o>
@@ -359,13 +395,17 @@ def Xform "dr_legs"
             float physics:lowerLimit = -40.000015
             float physics:upperLimit = 4.9999733
             custom float physxJoint:armature = 0.01048
-            custom float physxJoint:jointFriction = 0.04767
+            custom float physxJointAxis:X:dynamicFrictionEffort = 0.04767
+            custom float physxJointAxis:X:staticFrictionEffort = 0.04767
             uniform token purpose = "default"
             token visibility = "inherited"
         }
 
         def PhysicsRevoluteJoint "j3_l_o"
         {
+            custom float newton:armature = 0
+            custom float newton:damping = 0
+            custom int newton:fk_actuation_flag = 0
             uniform token physics:axis = "X"
             rel physics:body0 = </dr_legs/upperleg_link_l_o>
             rel physics:body1 = </dr_legs/lowerleg_link_l_o>
@@ -386,6 +426,9 @@ def Xform "dr_legs"
 
         def PhysicsRevoluteJoint "j4_l_o"
         {
+            custom float newton:armature = 0
+            custom float newton:damping = 0
+            custom int newton:fk_actuation_flag = 0
             uniform token physics:axis = "X"
             rel physics:body0 = </dr_legs/lowerleg_link_l_o>
             rel physics:body1 = </dr_legs/ankle_bracket_a_l_o>
@@ -406,6 +449,9 @@ def Xform "dr_legs"
 
         def PhysicsRevoluteJoint "j5_l_o"
         {
+            custom float newton:armature = 0
+            custom float newton:damping = 0
+            custom int newton:fk_actuation_flag = 0
             uniform token physics:axis = "X"
             rel physics:body0 = </dr_legs/ankle_bracket_a_l_o>
             rel physics:body1 = </dr_legs/ankle_bracket_b_l_o>
@@ -426,6 +472,9 @@ def Xform "dr_legs"
 
         def PhysicsRevoluteJoint "j6_l_o"
         {
+            custom float newton:armature = 0
+            custom float newton:damping = 0
+            custom int newton:fk_actuation_flag = 0
             uniform token physics:axis = "X"
             rel physics:body0 = </dr_legs/ankle_bracket_b_l_o>
             rel physics:body1 = </dr_legs/foot_l>
@@ -445,7 +494,7 @@ def Xform "dr_legs"
         }
 
         def PhysicsRevoluteJoint "j7_l_o" (
-            prepend apiSchemas = ["PhysicsDriveAPI:angular"]
+            prepend apiSchemas = ["PhysicsDriveAPI:angular", "PhysxJointAxisAPI:X"]
         )
         {
             custom float drive:angular:physics:damping = 0.0034906585
@@ -455,6 +504,9 @@ def Xform "dr_legs"
             custom float drive:angular:physics:targetPosition = 0
             custom float drive:angular:physics:targetVelocity = 0
             custom token drive:angular:physics:type = "force"
+            custom float newton:armature = 0.01048
+            custom float newton:damping = 0
+            custom float newton:friction = 0.04767
             uniform token physics:axis = "X"
             rel physics:body0 = </dr_legs/hip_servos_l_o>
             rel physics:body1 = </dr_legs/servohorn_l_o>
@@ -470,13 +522,17 @@ def Xform "dr_legs"
             float physics:lowerLimit = -24.999983
             float physics:upperLimit = 69.99997
             custom float physxJoint:armature = 0.01048
-            custom float physxJoint:jointFriction = 0.04767
+            custom float physxJointAxis:X:dynamicFrictionEffort = 0.04767
+            custom float physxJointAxis:X:staticFrictionEffort = 0.04767
             uniform token purpose = "default"
             token visibility = "inherited"
         }
 
         def PhysicsRevoluteJoint "j8_l_o"
         {
+            custom float newton:armature = 0
+            custom float newton:damping = 0
+            custom int newton:fk_actuation_flag = 0
             uniform token physics:axis = "X"
             rel physics:body0 = </dr_legs/servohorn_l_o>
             rel physics:body1 = </dr_legs/upperleg_rod_l_o>
@@ -497,6 +553,9 @@ def Xform "dr_legs"
 
         def PhysicsRevoluteJoint "j9_l_o"
         {
+            custom float newton:armature = 0
+            custom float newton:damping = 0
+            custom int newton:fk_actuation_flag = 0
             uniform token physics:axis = "X"
             rel physics:body0 = </dr_legs/upperleg_rod_l_o>
             rel physics:body1 = </dr_legs/lowerleg_link_l_o>
@@ -516,7 +575,7 @@ def Xform "dr_legs"
         }
 
         def PhysicsRevoluteJoint "j1_r_i" (
-            prepend apiSchemas = ["PhysicsDriveAPI:angular"]
+            prepend apiSchemas = ["PhysicsDriveAPI:angular", "PhysxJointAxisAPI:X"]
         )
         {
             custom float drive:angular:physics:damping = 0.0034906585
@@ -526,6 +585,9 @@ def Xform "dr_legs"
             custom float drive:angular:physics:targetPosition = 0
             custom float drive:angular:physics:targetVelocity = 0
             custom token drive:angular:physics:type = "force"
+            custom float newton:armature = 0.01048
+            custom float newton:damping = 0
+            custom float newton:friction = 0.04767
             uniform token physics:axis = "X"
             rel physics:body0 = </dr_legs/pelvis>
             rel physics:body1 = </dr_legs/hip_servos_r_i>
@@ -541,13 +603,14 @@ def Xform "dr_legs"
             float physics:lowerLimit = -20.000008
             float physics:upperLimit = 20.000008
             custom float physxJoint:armature = 0.01048
-            custom float physxJoint:jointFriction = 0.04767
+            custom float physxJointAxis:X:dynamicFrictionEffort = 0.04767
+            custom float physxJointAxis:X:staticFrictionEffort = 0.04767
             uniform token purpose = "default"
             token visibility = "inherited"
         }
 
         def PhysicsRevoluteJoint "j2_r_i" (
-            prepend apiSchemas = ["PhysicsDriveAPI:angular"]
+            prepend apiSchemas = ["PhysicsDriveAPI:angular", "PhysxJointAxisAPI:X"]
         )
         {
             custom float drive:angular:physics:damping = 0.0034906585
@@ -557,6 +620,9 @@ def Xform "dr_legs"
             custom float drive:angular:physics:targetPosition = 0
             custom float drive:angular:physics:targetVelocity = 0
             custom token drive:angular:physics:type = "force"
+            custom float newton:armature = 0.01048
+            custom float newton:damping = 0
+            custom float newton:friction = 0.04767
             uniform token physics:axis = "X"
             rel physics:body0 = </dr_legs/hip_servos_r_i>
             rel physics:body1 = </dr_legs/upperleg_link_r_i>
@@ -572,13 +638,17 @@ def Xform "dr_legs"
             float physics:lowerLimit = -40.000015
             float physics:upperLimit = 4.9999733
             custom float physxJoint:armature = 0.01048
-            custom float physxJoint:jointFriction = 0.04767
+            custom float physxJointAxis:X:dynamicFrictionEffort = 0.04767
+            custom float physxJointAxis:X:staticFrictionEffort = 0.04767
             uniform token purpose = "default"
             token visibility = "inherited"
         }
 
         def PhysicsRevoluteJoint "j3_r_i"
         {
+            custom float newton:armature = 0
+            custom float newton:damping = 0
+            custom int newton:fk_actuation_flag = 0
             uniform token physics:axis = "X"
             rel physics:body0 = </dr_legs/upperleg_link_r_i>
             rel physics:body1 = </dr_legs/lowerleg_link_r_i>
@@ -599,6 +669,9 @@ def Xform "dr_legs"
 
         def PhysicsRevoluteJoint "j4_r_i"
         {
+            custom float newton:armature = 0
+            custom float newton:damping = 0
+            custom int newton:fk_actuation_flag = 0
             uniform token physics:axis = "X"
             rel physics:body0 = </dr_legs/lowerleg_link_r_i>
             rel physics:body1 = </dr_legs/ankle_bracket_a_r_i>
@@ -619,6 +692,9 @@ def Xform "dr_legs"
 
         def PhysicsRevoluteJoint "j5_r_i"
         {
+            custom float newton:armature = 0
+            custom float newton:damping = 0
+            custom int newton:fk_actuation_flag = 0
             uniform token physics:axis = "X"
             rel physics:body0 = </dr_legs/ankle_bracket_a_r_i>
             rel physics:body1 = </dr_legs/ankle_bracket_b_r_i>
@@ -638,7 +714,7 @@ def Xform "dr_legs"
         }
 
         def PhysicsRevoluteJoint "j6_r_i" (
-            prepend apiSchemas = ["PhysicsDriveAPI:angular"]
+            prepend apiSchemas = ["PhysicsDriveAPI:angular", "PhysxJointAxisAPI:X"]
         )
         {
             custom float drive:angular:physics:damping = 0.0034906585
@@ -648,6 +724,9 @@ def Xform "dr_legs"
             custom float drive:angular:physics:targetPosition = 0
             custom float drive:angular:physics:targetVelocity = 0
             custom token drive:angular:physics:type = "force"
+            custom float newton:armature = 0.01048
+            custom float newton:damping = 0
+            custom float newton:friction = 0.04767
             uniform token physics:axis = "X"
             rel physics:body0 = </dr_legs/foot_r>
             rel physics:body1 = </dr_legs/ankle_bracket_b_r_i>
@@ -663,13 +742,14 @@ def Xform "dr_legs"
             float physics:lowerLimit = -60.000027
             float physics:upperLimit = 50.000023
             custom float physxJoint:armature = 0.01048
-            custom float physxJoint:jointFriction = 0.04767
+            custom float physxJointAxis:X:dynamicFrictionEffort = 0.04767
+            custom float physxJointAxis:X:staticFrictionEffort = 0.04767
             uniform token purpose = "default"
             token visibility = "inherited"
         }
 
         def PhysicsRevoluteJoint "j7_r_i" (
-            prepend apiSchemas = ["PhysicsDriveAPI:angular"]
+            prepend apiSchemas = ["PhysicsDriveAPI:angular", "PhysxJointAxisAPI:X"]
         )
         {
             custom float drive:angular:physics:damping = 0.0034906585
@@ -679,6 +759,9 @@ def Xform "dr_legs"
             custom float drive:angular:physics:targetPosition = 0
             custom float drive:angular:physics:targetVelocity = 0
             custom token drive:angular:physics:type = "force"
+            custom float newton:armature = 0.01048
+            custom float newton:damping = 0
+            custom float newton:friction = 0.04767
             uniform token physics:axis = "X"
             rel physics:body0 = </dr_legs/hip_servos_r_i>
             rel physics:body1 = </dr_legs/servohorn_r_i>
@@ -694,13 +777,17 @@ def Xform "dr_legs"
             float physics:lowerLimit = -24.999983
             float physics:upperLimit = 69.99997
             custom float physxJoint:armature = 0.01048
-            custom float physxJoint:jointFriction = 0.04767
+            custom float physxJointAxis:X:dynamicFrictionEffort = 0.04767
+            custom float physxJointAxis:X:staticFrictionEffort = 0.04767
             uniform token purpose = "default"
             token visibility = "inherited"
         }
 
         def PhysicsRevoluteJoint "j8_r_i"
         {
+            custom float newton:armature = 0
+            custom float newton:damping = 0
+            custom int newton:fk_actuation_flag = 0
             uniform token physics:axis = "X"
             rel physics:body0 = </dr_legs/servohorn_r_i>
             rel physics:body1 = </dr_legs/upperleg_rod_r_i>
@@ -721,6 +808,9 @@ def Xform "dr_legs"
 
         def PhysicsRevoluteJoint "j9_r_i"
         {
+            custom float newton:armature = 0
+            custom float newton:damping = 0
+            custom int newton:fk_actuation_flag = 0
             uniform token physics:axis = "X"
             rel physics:body0 = </dr_legs/upperleg_rod_r_i>
             rel physics:body1 = </dr_legs/lowerleg_link_r_i>
@@ -741,6 +831,9 @@ def Xform "dr_legs"
 
         def PhysicsRevoluteJoint "j1_r_o"
         {
+            custom float newton:armature = 0
+            custom float newton:damping = 0
+            custom int newton:fk_actuation_flag = 0
             uniform token physics:axis = "X"
             rel physics:body0 = </dr_legs/pelvis>
             rel physics:body1 = </dr_legs/hip_servos_r_o>
@@ -760,7 +853,7 @@ def Xform "dr_legs"
         }
 
         def PhysicsRevoluteJoint "j2_r_o" (
-            prepend apiSchemas = ["PhysicsDriveAPI:angular"]
+            prepend apiSchemas = ["PhysicsDriveAPI:angular", "PhysxJointAxisAPI:X"]
         )
         {
             custom float drive:angular:physics:damping = 0.0034906585
@@ -770,6 +863,9 @@ def Xform "dr_legs"
             custom float drive:angular:physics:targetPosition = 0
             custom float drive:angular:physics:targetVelocity = 0
             custom token drive:angular:physics:type = "force"
+            custom float newton:armature = 0.01048
+            custom float newton:damping = 0
+            custom float newton:friction = 0.04767
             uniform token physics:axis = "X"
             rel physics:body0 = </dr_legs/hip_servos_r_o>
             rel physics:body1 = </dr_legs/upperleg_link_r_o>
@@ -785,13 +881,17 @@ def Xform "dr_legs"
             float physics:lowerLimit = -4.9999733
             float physics:upperLimit = 40.000015
             custom float physxJoint:armature = 0.01048
-            custom float physxJoint:jointFriction = 0.04767
+            custom float physxJointAxis:X:dynamicFrictionEffort = 0.04767
+            custom float physxJointAxis:X:staticFrictionEffort = 0.04767
             uniform token purpose = "default"
             token visibility = "inherited"
         }
 
         def PhysicsRevoluteJoint "j3_r_o"
         {
+            custom float newton:armature = 0
+            custom float newton:damping = 0
+            custom int newton:fk_actuation_flag = 0
             uniform token physics:axis = "X"
             rel physics:body0 = </dr_legs/upperleg_link_r_o>
             rel physics:body1 = </dr_legs/lowerleg_link_r_o>
@@ -812,6 +912,9 @@ def Xform "dr_legs"
 
         def PhysicsRevoluteJoint "j4_r_o"
         {
+            custom float newton:armature = 0
+            custom float newton:damping = 0
+            custom int newton:fk_actuation_flag = 0
             uniform token physics:axis = "X"
             rel physics:body0 = </dr_legs/lowerleg_link_r_o>
             rel physics:body1 = </dr_legs/ankle_bracket_a_r_o>
@@ -832,6 +935,9 @@ def Xform "dr_legs"
 
         def PhysicsRevoluteJoint "j5_r_o"
         {
+            custom float newton:armature = 0
+            custom float newton:damping = 0
+            custom int newton:fk_actuation_flag = 0
             uniform token physics:axis = "X"
             rel physics:body0 = </dr_legs/ankle_bracket_a_r_o>
             rel physics:body1 = </dr_legs/ankle_bracket_b_r_o>
@@ -852,6 +958,9 @@ def Xform "dr_legs"
 
         def PhysicsRevoluteJoint "j6_r_o"
         {
+            custom float newton:armature = 0
+            custom float newton:damping = 0
+            custom int newton:fk_actuation_flag = 0
             uniform token physics:axis = "X"
             rel physics:body0 = </dr_legs/ankle_bracket_b_r_o>
             rel physics:body1 = </dr_legs/foot_r>
@@ -871,7 +980,7 @@ def Xform "dr_legs"
         }
 
         def PhysicsRevoluteJoint "j7_r_o" (
-            prepend apiSchemas = ["PhysicsDriveAPI:angular"]
+            prepend apiSchemas = ["PhysicsDriveAPI:angular", "PhysxJointAxisAPI:X"]
         )
         {
             custom float drive:angular:physics:damping = 0.0034906585
@@ -881,6 +990,9 @@ def Xform "dr_legs"
             custom float drive:angular:physics:targetPosition = 0
             custom float drive:angular:physics:targetVelocity = 0
             custom token drive:angular:physics:type = "force"
+            custom float newton:armature = 0.01048
+            custom float newton:damping = 0
+            custom float newton:friction = 0.04767
             uniform token physics:axis = "X"
             rel physics:body0 = </dr_legs/hip_servos_r_o>
             rel physics:body1 = </dr_legs/servohorn_r_o>
@@ -896,13 +1008,17 @@ def Xform "dr_legs"
             float physics:lowerLimit = -69.99997
             float physics:upperLimit = 24.999983
             custom float physxJoint:armature = 0.01048
-            custom float physxJoint:jointFriction = 0.04767
+            custom float physxJointAxis:X:dynamicFrictionEffort = 0.04767
+            custom float physxJointAxis:X:staticFrictionEffort = 0.04767
             uniform token purpose = "default"
             token visibility = "inherited"
         }
 
         def PhysicsRevoluteJoint "j8_r_o"
         {
+            custom float newton:armature = 0
+            custom float newton:damping = 0
+            custom int newton:fk_actuation_flag = 0
             uniform token physics:axis = "X"
             rel physics:body0 = </dr_legs/servohorn_r_o>
             rel physics:body1 = </dr_legs/upperleg_rod_r_o>
@@ -923,6 +1039,9 @@ def Xform "dr_legs"
 
         def PhysicsRevoluteJoint "j9_r_o"
         {
+            custom float newton:armature = 0
+            custom float newton:damping = 0
+            custom int newton:fk_actuation_flag = 0
             uniform token physics:axis = "X"
             rel physics:body0 = </dr_legs/upperleg_rod_r_o>
             rel physics:body1 = </dr_legs/lowerleg_link_r_o>
